@@ -384,14 +384,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
     lightboxPrev?.addEventListener('click', () => openLightbox(currentIdx - 1));
     lightboxNext?.addEventListener('click', () => openLightbox(currentIdx + 1));
+
+    // Gestos táctiles (izquierda/derecha y arriba/abajo) en el visor
+    const lightboxStage = document.getElementById('lightboxStage');
+    if (lightboxStage) {
+      let lbStartX = 0;
+      let lbStartY = 0;
+
+      lightboxStage.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+        lbStartX = e.touches[0].clientX;
+        lbStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      lightboxStage.addEventListener('touchend', (e) => {
+        e.stopPropagation();
+        const dx = e.changedTouches[0].clientX - lbStartX;
+        const dy = e.changedTouches[0].clientY - lbStartY;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+        const threshold = 40;
+
+        if (Math.max(absX, absY) < threshold) return;
+
+        if (absX >= absY) {
+          // Izquierda -> siguiente, Derecha -> anterior
+          openLightbox(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+        } else {
+          // Arriba -> siguiente, Abajo -> anterior
+          openLightbox(dy < 0 ? currentIdx + 1 : currentIdx - 1);
+        }
+      }, { passive: true });
+
+      // Rueda del ratón en el visor (PC)
+      let wheelLock = false;
+      lightboxStage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (wheelLock) return;
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (Math.abs(delta) < 12) return;
+        wheelLock = true;
+        openLightbox(delta > 0 ? currentIdx + 1 : currentIdx - 1);
+        setTimeout(() => { wheelLock = false; }, 220);
+      }, { passive: false });
+    }
   }
 
   // Navegación por teclado
   document.addEventListener('keydown', (e) => {
     if (lightbox?.classList.contains('open')) {
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
-      if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openLightbox(currentIdx - 1);
+      }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        openLightbox(currentIdx + 1);
+      }
       return;
     }
 
