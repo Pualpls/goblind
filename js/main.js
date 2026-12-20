@@ -4,7 +4,7 @@
 const IS_AVAILABLE = true;
 
 const BIRTH_DATE = { year: 1994, month: 6, day: 28 };
-const PAGE_HASHES = ['inicio', 'galeria', 'perfil', 'colaborar'];
+const PAGE_HASHES = ['inicio', 'portafolio', 'perfil', 'colaborar'];
 
 function getCurrentAge() {
   const today = new Date();
@@ -39,14 +39,14 @@ const PIXEL_WORKS = [
 const I18N = {
   es: {
     'nav.home': 'Inicio',
-    'nav.gallery': 'Galería',
+    'nav.portfolio': 'Portafolio',
     'nav.profile': 'Perfil',
     'nav.collab': 'Colaborar',
     'header.status': 'DISPONIBLE',
     'header.statusUnavailable': 'NO DISPONIBLE',
     'hero.eyebrow': 'PIXEL ART Y ANIMACIÓN 2D',
     'hero.desc': 'Diseño y animación de sprites, personajes y assets en pixel art para videojuegos.',
-    'hero.ctaGallery': 'Ver galería',
+    'hero.ctaPortfolio': 'Ver portafolio',
     'hero.ctaContact': 'Colaborar',
     'hero.metaRoleLabel': 'ESPECIALIDAD',
     'hero.metaRoleValue': 'Animación / Sidescroller',
@@ -57,11 +57,8 @@ const I18N = {
     'card.sinceLabel': 'DESDE',
     'card.ageLabel': 'EDAD',
     'card.langLabel': 'IDIOMAS',
-    'gallery.index': 'MUESTRAS',
-    'gallery.title': 'Pixel Art y Animación',
-    'gallery.sub': 'Haz clic en cualquier pieza para verla ampliada.',
-    'gallery.stageDark': 'Fondo: Oscuro',
-    'gallery.stageLight': 'Fondo: Neutro',
+    'portfolio.title': 'Portafolio',
+    'portfolio.sub': 'Haz clic en cualquier pieza para verla ampliada.',
     'profile.index': 'PERFIL',
     'profile.title': 'Sobre mí y especialidad',
     'about.tag': 'SOBRE MÍ',
@@ -94,19 +91,19 @@ const I18N = {
     'toast.blocked': 'Las imágenes están protegidas.',
     'lightbox.prev': '← Anterior',
     'lightbox.next': 'Siguiente →',
-    pageNames: ['Inicio', 'Galería', 'Perfil', 'Colaborar'],
+    pageNames: ['Inicio', 'Portafolio', 'Perfil', 'Colaborar'],
     assetPills: ['Personajes', 'Enemigos', 'NPCs', 'Props', 'Tilesets', 'Idle', 'Movimiento', 'Combate'],
   },
   en: {
     'nav.home': 'Home',
-    'nav.gallery': 'Gallery',
+    'nav.portfolio': 'Portfolio',
     'nav.profile': 'Profile',
     'nav.collab': 'Collaborate',
     'header.status': 'AVAILABLE',
     'header.statusUnavailable': 'UNAVAILABLE',
     'hero.eyebrow': 'PIXEL ART & 2D ANIMATION',
     'hero.desc': 'Sprite design, character animation, and pixel art assets for video games.',
-    'hero.ctaGallery': 'View gallery',
+    'hero.ctaPortfolio': 'View portfolio',
     'hero.ctaContact': 'Collaborate',
     'hero.metaRoleLabel': 'SPECIALTY',
     'hero.metaRoleValue': 'Animation / Sidescroller',
@@ -117,11 +114,8 @@ const I18N = {
     'card.sinceLabel': 'SINCE',
     'card.ageLabel': 'AGE',
     'card.langLabel': 'LANGUAGES',
-    'gallery.index': 'WORK SAMPLES',
-    'gallery.title': 'Pixel Art & Animation',
-    'gallery.sub': 'Click any piece to inspect it larger.',
-    'gallery.stageDark': 'Stage: Dark',
-    'gallery.stageLight': 'Stage: Neutral',
+    'portfolio.title': 'Portfolio',
+    'portfolio.sub': 'Click any piece to view it larger.',
     'profile.index': 'PROFILE',
     'profile.title': 'About me & specialty',
     'about.tag': 'ABOUT ME',
@@ -154,7 +148,7 @@ const I18N = {
     'toast.blocked': 'Images are protected.',
     'lightbox.prev': '← Previous',
     'lightbox.next': 'Next →',
-    pageNames: ['Home', 'Gallery', 'Profile', 'Collaborate'],
+    pageNames: ['Home', 'Portfolio', 'Profile', 'Collaborate'],
     assetPills: ['Characters', 'Enemies', 'NPCs', 'Props', 'Tilesets', 'Idle', 'Movement', 'Combat'],
   },
 };
@@ -266,12 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
       assetPills.innerHTML = dict.assetPills.map((t) => `<span>${t}</span>`).join('');
     }
 
-    const stageToggle = document.getElementById('stageToggle');
-    if (stageToggle) {
-      const isLight = document.body.classList.contains('stage-light');
-      stageToggle.textContent = isLight ? dict['gallery.stageLight'] : dict['gallery.stageDark'];
-    }
-
     const statusPill = document.getElementById('statusPill');
     const statusLabel = document.getElementById('statusLabel');
     if (statusPill && statusLabel) {
@@ -340,16 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // 7. Toggle de fondo del visor
-  const stageToggle = document.getElementById('stageToggle');
-  stageToggle?.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('stage-light');
-    stageToggle.textContent = isLight
-      ? I18N[currentLang]['gallery.stageLight']
-      : I18N[currentLang]['gallery.stageDark'];
-  });
-
-  // 8. Lightbox
+  // 7. Lightbox
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxIndex = document.getElementById('lightboxIndex');
