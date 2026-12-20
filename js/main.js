@@ -83,7 +83,7 @@ const I18N = {
     'about.tag': 'SOBRE MÍ',
     'about.bio': (age) =>
       `Soy Paul Durán (GoblinD), tengo ${age} años y vivo en México. Anteriormente trabajé como docente y desde 2021 trabajo como freelancer en pixel art y animación para videojuegos, actualmente a tiempo completo. Mi fortaleza principal es la animación y busco colaboraciones a largo plazo.`,
-    'about.games': 'Juego videojuegos y soy aficionado a los RPG y a Warhammer.',
+    'about.games': 'Fuera del trabajo juego un montón de videojuegos, toco música y leo fantasía.',
     'about.factLoc': 'UBICACIÓN',
     'about.factLocVal': 'México (UTC-6)',
     'about.factLang': 'IDIOMAS',
@@ -140,7 +140,7 @@ const I18N = {
     'about.tag': 'ABOUT ME',
     'about.bio': (age) =>
       `I'm Paul Durán (GoblinD), ${age}, based in Mexico. I previously worked as a teacher and have been working as a freelance pixel artist and game animator since 2021, now full-time. Animation is my core strength, and I am looking for long-term collaborations.`,
-    'about.games': 'I play video games and I am a fan of RPGs and Warhammer.',
+    'about.games': 'Outside of work, I play a lot of video games, play music, and read fantasy.',
     'about.factLoc': 'LOCATION',
     'about.factLocVal': 'Mexico (UTC-6)',
     'about.factLang': 'LANGUAGES',
