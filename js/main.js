@@ -16,24 +16,42 @@ function getCurrentAge() {
   return age;
 }
 
-// Orden y tamaños basados en lienzo real y piezas destacadas (sin tags ni nombres)
+// Portafolio autorizado (26 piezas) distribuido en filas exactas de 4 columnas
 const PIXEL_WORKS = [
   { file: 'interpreter.gif', size: 'size-hero' },   // 1408x1088
   { file: 'plant.gif', size: 'size-tall' },         // 240x320
   { file: 'ghost.gif', size: 'size-std' },          // 192x192
   { file: 'guitar.gif', size: 'size-std' },         // 135x136
+
+  { file: 'screen-5.gif', size: 'size-hero' },      // 2560x1440
   { file: 'bunny-test.gif', size: 'size-hero' },    // 384x384
-  { file: 'ed2.gif', size: 'size-hero' },           // 1300x1300
+
+  { file: 'ferox.gif', size: 'size-hero' },         // 800x800
+  { file: 'tv-all.gif', size: 'size-tall' },        // 480x640
+  { file: 'soldado.gif', size: 'size-std' },        // 400x320
+  { file: 'gnome.gif', size: 'size-std' },          // 480x480
+
   { file: 'walls-level-1.gif', size: 'size-wide' }, // 800x390
+  { file: 'coche.gif', size: 'size-std' },          // 640x640
+  { file: 'fuentes-goal.gif', size: 'size-std' },   // 320x240
+
+  { file: 'gunslinger.gif', size: 'size-hero' },    // 800x800
+  { file: 'primeape.gif', size: 'size-hero' },      // 1000x1000
+
+  { file: 'risa-hd.gif', size: 'size-wide' },       // 800x800
+  { file: 'soccer-player.gif', size: 'size-std' },  // 480x480
   { file: 'pulpo.gif', size: 'size-std' },          // 640x640
-  { file: 'robot.gif', size: 'size-std' },          // 480x480
+
+  { file: 'ed2.gif', size: 'size-hero' },           // 1300x1300
   { file: 'mage.gif', size: 'size-hero' },          // 960x960
-  { file: 'lizardmen.gif', size: 'size-wide' },     // 640x640
+
+  { file: 'lizardmen.gif', size: 'size-std' },      // 640x640
   { file: 'celebration.gif', size: 'size-std' },    // 640x640
-  { file: 'rich-male.gif', size: 'size-std' },      // 480x480
-  { file: 'preview.gif', size: 'size-wide' },       // 630x630
+  { file: 'robot.gif', size: 'size-std' },          // 480x480
   { file: 'bunny.gif', size: 'size-std' },          // 400x400
-  { file: 'export2.gif', size: 'size-std' },        // 400x320
+
+  { file: 'preview.gif', size: 'size-wide' },       // 630x630
+  { file: 'export2.gif', size: 'size-wide' },       // 400x320
 ];
 
 const I18N = {
@@ -63,7 +81,7 @@ const I18N = {
     'profile.title': 'Sobre mí y especialidad',
     'about.tag': 'SOBRE MÍ',
     'about.bio': (age) =>
-      `Soy Paul Durán (GoblinD), tengo ${age} años y vivo en México. Anteriormente trabajé como docente y desde 2021 trabajo como freelancer en pixel art y animación para videojuegos, actualmente a tiempo completo.`,
+      `Soy Paul Durán (GoblinD), tengo ${age} años y vivo en México. Anteriormente trabajé como docente y desde 2021 trabajo como freelancer en pixel art y animación para videojuegos, actualmente a tiempo completo. Mi fortaleza principal es la animación y busco colaboraciones a largo plazo.`,
     'about.games': 'Juego videojuegos y soy aficionado a los RPG y a Warhammer.',
     'about.factLoc': 'UBICACIÓN',
     'about.factLocVal': 'México (UTC-6)',
@@ -85,14 +103,14 @@ const I18N = {
     'contact.copied': '✓ Copiado',
     'contact.send': 'Escribir ↗',
     'contact.open': 'Abrir perfil ↗',
-    'contact.note': 'Comunicación por texto en español e inglés · Disponible para colaboraciones en videojuegos.',
+    'contact.note': 'Comunicación por texto en español e inglés · Buscando colaboraciones a largo plazo en videojuegos.',
     'toast.emailCopied': 'Correo copiado: goblin.pxl@gmail.com',
     'toast.discordCopied': 'Discord copiado: goblindl.',
     'toast.blocked': 'Las imágenes están protegidas.',
     'lightbox.prev': '← Anterior',
     'lightbox.next': 'Siguiente →',
     pageNames: ['Inicio', 'Portafolio', 'Perfil', 'Colaborar'],
-    assetPills: ['Personajes', 'Enemigos', 'NPCs', 'Props', 'Tilesets', 'Idle', 'Movimiento', 'Combate'],
+    assetPills: ['Animación (fortaleza)', 'Diseño de personajes', 'Subpixeling', 'Detalles mejorados', 'Tilesets', 'Props', 'Idle', 'Combate'],
   },
   en: {
     'nav.home': 'Home',
@@ -120,7 +138,7 @@ const I18N = {
     'profile.title': 'About me & specialty',
     'about.tag': 'ABOUT ME',
     'about.bio': (age) =>
-      `I'm Paul Durán (GoblinD), ${age}, based in Mexico. I previously worked as a teacher and have been working as a freelance pixel artist and game animator since 2021, now full-time.`,
+      `I'm Paul Durán (GoblinD), ${age}, based in Mexico. I previously worked as a teacher and have been working as a freelance pixel artist and game animator since 2021, now full-time. Animation is my core strength, and I am looking for long-term collaborations.`,
     'about.games': 'I play video games and I am a fan of RPGs and Warhammer.',
     'about.factLoc': 'LOCATION',
     'about.factLocVal': 'Mexico (UTC-6)',
@@ -142,14 +160,14 @@ const I18N = {
     'contact.copied': '✓ Copied',
     'contact.send': 'Send email ↗',
     'contact.open': 'Open profile ↗',
-    'contact.note': 'Text communication in Spanish and English · Available for game collaborations.',
+    'contact.note': 'Text communication in Spanish and English · Looking for long-term game collaborations.',
     'toast.emailCopied': 'Email copied: goblin.pxl@gmail.com',
     'toast.discordCopied': 'Discord copied: goblindl.',
     'toast.blocked': 'Images are protected.',
     'lightbox.prev': '← Previous',
     'lightbox.next': 'Next →',
     pageNames: ['Home', 'Portfolio', 'Profile', 'Collaborate'],
-    assetPills: ['Characters', 'Enemies', 'NPCs', 'Props', 'Tilesets', 'Idle', 'Movement', 'Combat'],
+    assetPills: ['Animation (core strength)', 'Character design', 'Subpixeling', 'Enhanced details', 'Tilesets', 'Props', 'Idle', 'Combat'],
   },
 };
 
