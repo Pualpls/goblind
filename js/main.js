@@ -16,42 +16,43 @@ function getCurrentAge() {
   return age;
 }
 
-// Portafolio autorizado (26 piezas) distribuido en filas exactas de 4 columnas
+// Portafolio autorizado (27 piezas) distribuido en filas exactas de 4 columnas
 const PIXEL_WORKS = [
-  { file: 'interpreter.gif', size: 'size-hero' },   // 1408x1088
-  { file: 'plant.gif', size: 'size-tall' },         // 240x320
-  { file: 'ghost.gif', size: 'size-std' },          // 192x192
-  { file: 'guitar.gif', size: 'size-std' },         // 135x136
+  { file: 'interpreter.gif', size: 'size-hero' },     // 1408x1088
+  { file: 'plant.gif', size: 'size-tall' },           // 240x320
+  { file: 'ghost.gif', size: 'size-std' },            // 192x192
+  { file: 'guitar.gif', size: 'size-std' },           // 135x136
 
-  { file: 'screen-5.gif', size: 'size-hero' },      // 2560x1440
-  { file: 'bunny-test.gif', size: 'size-hero' },    // 384x384
+  { file: 'screen-5.gif', size: 'size-hero' },        // 2560x1440
+  { file: 'bunny-test.gif', size: 'size-hero' },      // 384x384
 
-  { file: 'ferox.gif', size: 'size-hero' },         // 800x800
-  { file: 'tv-all.gif', size: 'size-tall' },        // 480x640
-  { file: 'soldado.gif', size: 'size-std' },        // 400x320
-  { file: 'gnome.gif', size: 'size-std' },          // 480x480
+  { file: 'ferox.gif', size: 'size-hero' },           // 800x800
+  { file: 'tv-all.gif', size: 'size-tall' },          // 480x640
+  { file: 'soldado.gif', size: 'size-std' },          // 400x320
+  { file: 'gnome.gif', size: 'size-std' },            // 480x480
 
-  { file: 'walls-level-1.gif', size: 'size-wide' }, // 800x390
-  { file: 'coche.gif', size: 'size-std' },          // 640x640
-  { file: 'fuentes-goal.gif', size: 'size-std' },   // 320x240
+  { file: 'walls-level-1.gif', size: 'size-wide' },   // 800x390
+  { file: 'coche.gif?v=2', size: 'size-std' },        // 640x640 (Coche - copia)
+  { file: 'soccer-player.gif', size: 'size-std' },    // 480x480
 
-  { file: 'gunslinger.gif', size: 'size-hero' },    // 800x800
-  { file: 'primeape.gif', size: 'size-hero' },      // 1000x1000
+  { file: 'gunslinger.gif', size: 'size-hero' },      // 800x800
+  { file: 'primeape.gif', size: 'size-hero' },        // 1000x1000
 
-  { file: 'risa-hd.gif', size: 'size-wide' },       // 800x800
-  { file: 'soccer-player.gif', size: 'size-std' },  // 480x480
-  { file: 'pulpo.gif', size: 'size-std' },          // 640x640
+  { file: 'risa-hd.gif', size: 'size-hero' },         // 800x800 (grande, sin recorte)
+  { file: 'ed2.gif', size: 'size-hero' },             // 1300x1300
 
-  { file: 'ed2.gif', size: 'size-hero' },           // 1300x1300
-  { file: 'mage.gif', size: 'size-hero' },          // 960x960
+  { file: 'rat-preview.gif', size: 'size-wide' },     // 700x470
+  { file: 'pulpo.gif', size: 'size-std' },            // 640x640
+  { file: 'lizardmen.gif', size: 'size-std' },        // 640x640
 
-  { file: 'lizardmen.gif', size: 'size-std' },      // 640x640
-  { file: 'celebration.gif', size: 'size-std' },    // 640x640
-  { file: 'robot.gif', size: 'size-std' },          // 480x480
-  { file: 'bunny.gif', size: 'size-std' },          // 400x400
+  { file: 'mage.gif', size: 'size-hero' },            // 960x960
+  { file: 'celebration.gif', size: 'size-std' },      // 640x640
+  { file: 'robot.gif', size: 'size-std' },            // 480x480
+  { file: 'bunny.gif', size: 'size-std' },            // 400x400
+  { file: 'preview.gif', size: 'size-std' },          // 630x630
 
-  { file: 'preview.gif', size: 'size-wide' },       // 630x630
-  { file: 'export2.gif', size: 'size-wide' },       // 400x320
+  { file: 'fuentes-goal.gif', size: 'size-wide' },    // 320x240
+  { file: 'export2.gif', size: 'size-wide' },         // 400x320
 ];
 
 const I18N = {
@@ -69,7 +70,7 @@ const I18N = {
     'hero.metaRoleLabel': 'ESPECIALIDAD',
     'hero.metaRoleValue': 'Animación / Sidescroller',
     'hero.metaRangeLabel': 'RANGO',
-    'hero.metaRangeValue': '16px - 32px (hasta 64px)',
+    'hero.metaRangeValue': '16 px - 64 px (esp. 16 px)',
     'hero.metaToolLabel': 'HERRAMIENTA',
     'card.active': 'ACTIVO',
     'card.sinceLabel': 'DESDE',
@@ -89,7 +90,7 @@ const I18N = {
     'about.factLangVal': 'Español nativo. Inglés: lectura, escritura y escucha fluidos; hablado conversacional.',
     'specs.title': 'ESPECIALIDAD Y FORMATO',
     'specs.resLabel': 'RESOLUCIÓN',
-    'specs.resVal': '16px - 32px (principal) · 48px - 64px según proyecto',
+    'specs.resVal': '16 px a 64 px (especializado en 16 px)',
     'specs.perspLabel': 'PERSPECTIVA',
     'specs.perspVal': 'Sidescroller (principal) · Top-down · Isométrico',
     'specs.toolLabel': 'HERRAMIENTA Y ENTREGA',
@@ -110,7 +111,7 @@ const I18N = {
     'lightbox.prev': '← Anterior',
     'lightbox.next': 'Siguiente →',
     pageNames: ['Inicio', 'Portafolio', 'Perfil', 'Colaborar'],
-    assetPills: ['Animación (fortaleza)', 'Diseño de personajes', 'Subpixeling', 'Detalles mejorados', 'Tilesets', 'Props', 'Idle', 'Combate'],
+    assetPills: ['Animación (fortaleza)', 'Diseño de personajes', 'Subpixeling', 'Detalles mejorados', 'Tilesets', 'Props', 'Sidescroller', 'Top-down', 'Isométrico'],
   },
   en: {
     'nav.home': 'Home',
@@ -126,7 +127,7 @@ const I18N = {
     'hero.metaRoleLabel': 'SPECIALTY',
     'hero.metaRoleValue': 'Animation / Sidescroller',
     'hero.metaRangeLabel': 'RESOLUTION',
-    'hero.metaRangeValue': '16px - 32px (up to 64px)',
+    'hero.metaRangeValue': '16 px - 64 px (spec. 16 px)',
     'hero.metaToolLabel': 'TOOL',
     'card.active': 'ACTIVE',
     'card.sinceLabel': 'SINCE',
@@ -146,7 +147,7 @@ const I18N = {
     'about.factLangVal': 'Spanish (native). English: fluent reading, writing, and listening; conversational speaking.',
     'specs.title': 'SPECIALTY & FORMAT',
     'specs.resLabel': 'RESOLUTION',
-    'specs.resVal': '16px - 32px (primary) · 48px - 64px per project',
+    'specs.resVal': '16 px to 64 px (specialized in 16 px)',
     'specs.perspLabel': 'PERSPECTIVE',
     'specs.perspVal': 'Sidescroller (primary) · Top-down · Isometric',
     'specs.toolLabel': 'TOOL & DELIVERABLES',
@@ -167,7 +168,7 @@ const I18N = {
     'lightbox.prev': '← Previous',
     'lightbox.next': 'Next →',
     pageNames: ['Home', 'Portfolio', 'Profile', 'Collaborate'],
-    assetPills: ['Animation (core strength)', 'Character design', 'Subpixeling', 'Enhanced details', 'Tilesets', 'Props', 'Idle', 'Combat'],
+    assetPills: ['Animation (core strength)', 'Character design', 'Subpixeling', 'Enhanced details', 'Tilesets', 'Props', 'Sidescroller', 'Top-down', 'Isometric'],
   },
 };
 
