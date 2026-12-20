@@ -59,7 +59,7 @@ const I18N = {
   es: {
     'nav.home': 'Inicio',
     'nav.portfolio': 'Portafolio',
-    'nav.profile': 'Perfil',
+    'nav.profile': 'Sobre mí',
     'nav.collab': 'Colaborar',
     'header.status': 'DISPONIBLE',
     'header.statusUnavailable': 'NO DISPONIBLE',
@@ -110,13 +110,13 @@ const I18N = {
     'toast.blocked': 'Las imágenes están protegidas.',
     'lightbox.prev': '← Anterior',
     'lightbox.next': 'Siguiente →',
-    pageNames: ['Inicio', 'Portafolio', 'Perfil', 'Colaborar'],
+    pageNames: ['Inicio', 'Portafolio', 'Sobre mí', 'Colaborar'],
     assetPills: ['Animación (fortaleza)', 'Diseño de personajes', 'Subpixeling', 'Detalles mejorados', 'Tilesets', 'Props', 'Sidescroller', 'Top-down', 'Isométrico'],
   },
   en: {
     'nav.home': 'Home',
     'nav.portfolio': 'Portfolio',
-    'nav.profile': 'Profile',
+    'nav.profile': 'About me',
     'nav.collab': 'Collaborate',
     'header.status': 'AVAILABLE',
     'header.statusUnavailable': 'UNAVAILABLE',
@@ -167,7 +167,7 @@ const I18N = {
     'toast.blocked': 'Images are protected.',
     'lightbox.prev': '← Previous',
     'lightbox.next': 'Next →',
-    pageNames: ['Home', 'Portfolio', 'Profile', 'Collaborate'],
+    pageNames: ['Home', 'Portfolio', 'About me', 'Collaborate'],
     assetPills: ['Animation (core strength)', 'Character design', 'Subpixeling', 'Enhanced details', 'Tilesets', 'Props', 'Sidescroller', 'Top-down', 'Isometric'],
   },
 };
