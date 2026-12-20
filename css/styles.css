@@ -339,6 +339,14 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   margin-bottom: 0.85rem;
 }
 
+.hero-head-row {
+  display: block;
+}
+
+.hero-mobile-pfp {
+  display: none;
+}
+
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.85rem, min(6vw, 9vh), 4.75rem);
@@ -1130,6 +1138,52 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   }
 
   .main-nav.open { display: flex; }
+
+  /* Solo celular: PFP a la izquierda del nombre en Inicio para caber sin scroll */
+  #inicio .fit-inner {
+    align-items: center;
+  }
+
+  .hero-card-wrap {
+    display: none;
+  }
+
+  .hero-head-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .hero-mobile-pfp {
+    display: block;
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1.5px solid rgba(233, 200, 74, 0.55);
+    background: #e9c84a;
+  }
+
+  .hero-title {
+    font-size: clamp(1.95rem, 7.5vw, 2.55rem);
+    margin-bottom: 0;
+  }
+
+  .hero-desc {
+    font-size: 0.94rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-actions {
+    margin-bottom: 1.45rem;
+  }
+
+  .hero-meta {
+    gap: 0.85rem 1.25rem;
+    padding-top: 1rem;
+  }
 
   .dynamic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
