@@ -951,7 +951,7 @@ body.stage-light .lightbox-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 2rem 3rem;
+  padding: 2rem;
   touch-action: none;
   background-color: #0d0f15;
   background-image:
@@ -971,37 +971,6 @@ body.stage-light .lightbox-stage {
   object-fit: contain;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-}
-
-.watermark-tl {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.9rem;
-  z-index: 3;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  color: rgba(242, 239, 230, 0.24);
-  pointer-events: none;
-}
-
-.watermark-stamp {
-  position: absolute;
-  bottom: 0.75rem;
-  right: 0.85rem;
-  z-index: 3;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.38rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  color: rgba(242, 239, 230, 0.78);
-  background: rgba(12, 13, 17, 0.72);
-  border: 1px solid rgba(233, 200, 74, 0.28);
-  backdrop-filter: blur(4px);
-  padding: 0.28rem 0.6rem;
-  border-radius: 4px;
-  pointer-events: none;
 }
 
 .lightbox-nav { display: flex; gap: 0.5rem; }
