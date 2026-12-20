@@ -4,7 +4,8 @@
 const AVAILABILITY = 'limited';
 
 const BIRTH_DATE = { year: 1994, month: 6, day: 28 };
-const PAGE_HASHES = ['inicio', 'portafolio', 'perfil', 'colaborar'];
+const EMAIL = 'goblin.pxl@gmail.com';
+const DISCORD = 'goblindl.';
 
 function getCurrentAge() {
   const today = new Date();
@@ -16,316 +17,297 @@ function getCurrentAge() {
   return age;
 }
 
-// Portafolio autorizado (27 piezas) distribuido en filas exactas de 4 columnas
-const PIXEL_WORKS = [
-  { file: 'interpreter.gif', size: 'size-hero' },     // 1408x1088
-  { file: 'plant.gif', size: 'size-tall' },           // 240x320
-  { file: 'ghost.gif', size: 'size-std' },            // 192x192
-  { file: 'guitar.gif', size: 'size-std' },           // 135x136
-
-  { file: 'screen-5.gif', size: 'size-hero' },        // 2560x1440
-  { file: 'bunny-test.gif', size: 'size-hero' },      // 384x384
-
-  { file: 'ferox.gif', size: 'size-hero' },           // 800x800
-  { file: 'tv-all.gif', size: 'size-tall' },          // 480x640
-  { file: 'soldado.gif', size: 'size-std' },          // 400x320
-  { file: 'gnome.gif', size: 'size-std' },            // 480x480
-
-  { file: 'walls-level-1.gif', size: 'size-wide' },   // 800x390
-  { file: 'coche.gif?v=2', size: 'size-std' },        // 640x640 (Coche - copia)
-  { file: 'soccer-player.gif', size: 'size-std' },    // 480x480
-
-  { file: 'gunslinger.gif', size: 'size-hero' },      // 800x800
-  { file: 'primeape.gif', size: 'size-hero' },        // 1000x1000
-
-  { file: 'risa-hd.gif', size: 'size-hero' },         // 800x800 (grande, sin recorte)
-  { file: 'ed2.gif', size: 'size-hero' },             // 1300x1300
-
-  { file: 'rat-preview.gif', size: 'size-wide' },     // 700x470
-  { file: 'pulpo.gif', size: 'size-std' },            // 640x640
-  { file: 'lizardmen.gif', size: 'size-std' },        // 640x640
-
-  { file: 'mage.gif', size: 'size-hero' },            // 960x960
-  { file: 'celebration.gif', size: 'size-std' },      // 640x640
-  { file: 'robot.gif', size: 'size-std' },            // 480x480
-  { file: 'bunny.gif', size: 'size-std' },            // 400x400
-  { file: 'preview.gif', size: 'size-std' },          // 630x630
-
-  { file: 'fuentes-goal.gif', size: 'size-wide' },    // 320x240
-  { file: 'export2.gif', size: 'size-wide' },         // 400x320
+// Portafolio (27 piezas) agrupado en tres tiras, como un spritesheet.
+// w/h = proporción real del GIF; bg = color de fondo de la pieza (para la carga y el visor).
+const RUNS = [
+  {
+    key: 'characters',
+    items: [
+      { file: 'interpreter.gif', w: 1408, h: 1088, bg: '#7cad79', big: true },
+      { file: 'celebration.gif', w: 640, h: 640, bg: '#cbb8d0' },
+      { file: 'bunny.gif', w: 400, h: 400, bg: '#ff9757' },
+      { file: 'guitar.gif', w: 135, h: 136, bg: '#282c38' },
+      { file: 'risa-hd.gif', w: 800, h: 800, bg: '#8ea8bb' },
+      { file: 'soccer-player.gif', w: 480, h: 480, bg: '#119955' },
+      { file: 'gunslinger.gif', w: 800, h: 800, bg: '#000000' },
+      { file: 'soldado.gif', w: 400, h: 320, bg: '#a0b0ad' },
+      { file: 'mage.gif', w: 960, h: 960, bg: '#000000' },
+      { file: 'robot.gif', w: 480, h: 480, bg: '#3b425d' },
+      { file: 'ed2.gif', w: 1300, h: 1300, bg: '#301d1c' },
+    ],
+  },
+  {
+    key: 'creatures',
+    items: [
+      { file: 'ferox.gif', w: 800, h: 800, bg: '#004179', big: true },
+      { file: 'primeape.gif', w: 1000, h: 1000, bg: '#92e8c0' },
+      { file: 'lizardmen.gif', w: 640, h: 640, bg: '#e8ac5a' },
+      { file: 'pulpo.gif', w: 640, h: 640, bg: '#3c9aab' },
+      { file: 'preview.gif', w: 630, h: 630, bg: '#47578b' },
+      { file: 'ghost.gif', w: 192, h: 192, bg: '#36adc7' },
+      { file: 'gnome.gif', w: 480, h: 480, bg: '#456130' },
+      { file: 'export2.gif', w: 400, h: 320, bg: '#9cbab0' },
+      { file: 'rat-preview.gif', w: 700, h: 470, bg: '#cbdbfc' },
+    ],
+  },
+  {
+    key: 'ingame',
+    items: [
+      { file: 'screen-5.gif', w: 2560, h: 1440, bg: '#080808', big: true },
+      { file: 'bunny-test.gif', w: 384, h: 384, bg: '#36adc7' },
+      { file: 'plant.gif', w: 240, h: 320, bg: '#2fbfcd' },
+      { file: 'tv-all.gif', w: 480, h: 640, bg: '#36adc7' },
+      { file: 'coche.gif?v=2', w: 640, h: 640, bg: '#4876bb' },
+      { file: 'fuentes-goal.gif', w: 320, h: 240, bg: '#0bafe6' },
+      { file: 'walls-level-1.gif', w: 800, h: 390, bg: '#15131f' },
+    ],
+  },
 ];
+
+const PIXEL_WORKS = RUNS.flatMap((run) => run.items);
+
+// Piezas ligeras para la tira animada de Colaborar
+const STRIP_FILES = ['bunny.gif', 'ghost.gif', 'gnome.gif', 'celebration.gif', 'pulpo.gif', 'soccer-player.gif',
+  'guitar.gif', 'robot.gif', 'coche.gif?v=2', 'primeape.gif', 'tv-all.gif', 'plant.gif', 'risa-hd.gif'];
 
 const I18N = {
   es: {
-    'nav.home': 'Inicio',
-    'nav.portfolio': 'Portafolio',
-    'nav.profile': 'Sobre mí',
-    'nav.collab': 'Colaborar',
-    'header.status': 'DISPONIBLE',
-    'header.statusLimited': 'DISP. LIMITADA',
-    'header.statusUnavailable': 'NO DISPONIBLE',
-    'hero.eyebrow': 'PIXEL ART Y ANIMACIÓN 2D',
-    'hero.desc': 'Diseño y animación de sprites, personajes y assets en pixel art para videojuegos.',
-    'hero.ctaPortfolio': 'Ver portafolio',
-    'hero.ctaContact': 'Colaborar',
-    'hero.metaRoleLabel': 'ESPECIALIDAD',
-    'hero.metaRoleValue': 'Animación / Sidescroller',
-    'hero.metaRangeLabel': 'RANGO',
-    'hero.metaRangeValue': '16 px - 64 px (esp. 16 px)',
-    'hero.metaToolLabel': 'HERRAMIENTA',
-    'card.active': 'ACTIVO',
-    'card.sinceLabel': 'DESDE',
-    'card.ageLabel': 'EDAD',
-    'card.langLabel': 'IDIOMAS',
-    'portfolio.title': 'Portafolio',
-    'portfolio.sub': 'Haz clic en cualquier pieza para verla ampliada.',
-    'profile.index': 'PERFIL',
-    'profile.title': 'Sobre mí y especialidad',
-    'about.tag': 'SOBRE MÍ',
+    'nav.skip': 'Ir al trabajo',
+    'nav.work': 'Trabajo',
+    'nav.about': 'Sobre mí',
+    'nav.contact': 'Contacto',
+    'nav.lang': 'English',
+    'nav.langAria': 'Switch to English',
+    'hero.title': 'Paul Durán anima pixel art para videojuegos.',
+    'hero.who': 'GoblinD es Paul Durán, pixel artist freelance en México. A tiempo completo desde 2021.',
+    'avail.available': 'Disponible para proyectos nuevos.',
+    'avail.limited': 'Disponibilidad limitada: tomo pocos proyectos a la vez.',
+    'avail.unavailable': 'Sin espacio por ahora. Escríbeme para más adelante.',
+    services: ['Animación de personajes', 'Diseño de personajes', 'Criaturas y enemigos', 'Tilesets y props', 'Subpixeling y detalle'],
+    'hero.format': 'De 16 a 64 px, sobre todo 16 px. Hecho en Aseprite; entrego spritesheets y GIFs.',
+    'hero.cta': 'Empezar un proyecto',
+    'work.title': 'Trabajo',
+    'work.note': '27 animaciones y piezas. Abre cualquiera para verla a tamaño completo.',
+    runs: { characters: 'Personajes', creatures: 'Criaturas', ingame: 'En juego' },
+    'run.count': (n) => `${n} piezas`,
+    'about.title': 'Sobre Paul',
     'about.bio': (age) =>
-      `Soy Paul Durán (GoblinD), tengo ${age} años y vivo en México. Anteriormente trabajé como docente y desde 2021 trabajo como freelancer en pixel art y animación para videojuegos, actualmente a tiempo completo. Mi fortaleza principal es la animación y busco colaboraciones a largo plazo.`,
+      `Tengo ${age} años y vivo en México. Fui docente y desde 2021 hago pixel art y animación para videojuegos como freelancer, hoy a tiempo completo. Lo mío es la animación, y busco colaboraciones largas.`,
     'about.games': 'Fuera del trabajo juego un montón de videojuegos, toco música y leo fantasía.',
-    'about.factLoc': 'UBICACIÓN',
-    'about.factLocVal': 'México (UTC-6)',
-    'about.factLang': 'IDIOMAS',
-    'about.factLangVal': 'Español nativo. Inglés: lectura, escritura y escucha fluidos; hablado conversacional.',
-    'specs.title': 'ESPECIALIDAD Y FORMATO',
-    'specs.resLabel': 'RESOLUCIÓN',
-    'specs.resVal': '16 px a 64 px (especializado en 16 px)',
-    'specs.perspLabel': 'PERSPECTIVA',
-    'specs.perspVal': 'Sidescroller (principal) · Top-down · Isométrico',
-    'specs.toolLabel': 'HERRAMIENTA Y ENTREGA',
-    'specs.groupAssets': 'ASSETS Y ANIMACIONES',
-    'contact.index': 'COLABORAR',
-    'contact.title': '¿Colaboramos en tu proyecto?',
-    'contact.desc': 'Si necesitas pixel art o animación 2D para tu videojuego, puedes escribirme por correo, Discord o X.',
-    'contact.emailLabel': 'CORREO',
-    'contact.copy': 'Copiar',
+    'about.basedLabel': 'Vive en',
+    'about.basedVal': 'México (UTC-6)',
+    'about.sinceLabel': 'Freelance desde',
+    'about.ageLabel': 'Edad',
+    'about.recordWord': 'El oficio',
+    'about.makesTitle': 'Lo que hago',
+    assets: ['Animación (mi fuerte)', 'Diseño de personajes', 'Subpixeling', 'Detalle mejorado', 'Tilesets', 'Props', 'Pantallas y niveles'],
+    'about.formatTitle': 'Cómo lo hago',
+    'about.resLabel': 'Resolución',
+    'about.resVal': '16 a 64 px, sobre todo 16 px',
+    'about.perspLabel': 'Perspectiva',
+    'about.perspVal': 'Sidescroller; top-down, isométrico',
+    'about.toolLabel': 'Herramienta',
+    'about.deliverLabel': 'Entrega',
+    'about.deliverVal': 'Spritesheets y GIFs',
+    'about.langLabel': 'Idiomas',
+    'about.langVal': 'Español nativo, inglés escrito fluido',
+    'contact.title': '¿Haces un juego? Hablemos.',
+    'contact.desc': 'Pixel art o animación 2D para tu videojuego: escríbeme por correo, Discord o X, en español o inglés.',
+    'contact.emailLabel': 'Correo',
+    'contact.copy': 'Copiar correo',
     'contact.copyUser': 'Copiar usuario',
-    'contact.copied': '✓ Copiado',
-    'contact.send': 'Escribir ↗',
-    'contact.open': 'Abrir perfil ↗',
-    'contact.note': 'Comunicación por texto en español e inglés · Buscando colaboraciones a largo plazo en videojuegos.',
-    'toast.emailCopied': 'Correo copiado: goblin.pxl@gmail.com',
-    'toast.discordCopied': 'Discord copiado: goblindl.',
+    'contact.copied': 'Copiado',
+    'contact.open': 'Abrir perfil',
+    'contact.note': 'Comunicación por texto en español e inglés. Busco colaboraciones largas en videojuegos.',
+    'footer.statement': 'Sprites, tiles y animación para videojuegos, dibujados en México.',
+    'footer.top': 'Volver arriba',
+    'footer.timeLabel': 'En México son las',
+    'footer.invite': 'Empezar un proyecto',
+    'mail.subject': 'Proyecto de pixel art',
+    'mail.body': 'Hola Paul,\n\nTrabajo en un juego y necesito:\n\n- Tipo de assets / animaciones:\n- Resolución y perspectiva:\n- Fechas:\n\nGracias.',
+    'toast.emailCopied': `Correo copiado: ${EMAIL}`,
+    'toast.discordCopied': `Discord copiado: ${DISCORD}`,
     'toast.blocked': 'Las imágenes están protegidas.',
-    'lightbox.prev': '← Anterior',
-    'lightbox.next': 'Siguiente →',
-    pageNames: ['Inicio', 'Portafolio', 'Sobre mí', 'Colaborar'],
-    assetPills: ['Animación (fortaleza)', 'Diseño de personajes', 'Subpixeling', 'Detalles mejorados', 'Tilesets', 'Props', 'Sidescroller', 'Top-down', 'Isométrico'],
+    'lightbox.prev': 'Anterior',
+    'lightbox.next': 'Siguiente',
+    'lightbox.close': 'Cerrar',
+    'lightbox.count': (i, n) => `${i} de ${n}`,
+    'tile.label': (i) => `Ver pieza ${i} en grande`,
   },
   en: {
-    'nav.home': 'Home',
-    'nav.portfolio': 'Portfolio',
-    'nav.profile': 'About me',
-    'nav.collab': 'Collaborate',
-    'header.status': 'AVAILABLE',
-    'header.statusLimited': 'LIMITED AVAILABILITY',
-    'header.statusUnavailable': 'UNAVAILABLE',
-    'hero.eyebrow': 'PIXEL ART & 2D ANIMATION',
-    'hero.desc': 'Sprite design, character animation, and pixel art assets for video games.',
-    'hero.ctaPortfolio': 'View portfolio',
-    'hero.ctaContact': 'Collaborate',
-    'hero.metaRoleLabel': 'SPECIALTY',
-    'hero.metaRoleValue': 'Animation / Sidescroller',
-    'hero.metaRangeLabel': 'RESOLUTION',
-    'hero.metaRangeValue': '16 px - 64 px (spec. 16 px)',
-    'hero.metaToolLabel': 'TOOL',
-    'card.active': 'ACTIVE',
-    'card.sinceLabel': 'SINCE',
-    'card.ageLabel': 'AGE',
-    'card.langLabel': 'LANGUAGES',
-    'portfolio.title': 'Portfolio',
-    'portfolio.sub': 'Click any piece to view it larger.',
-    'profile.index': 'PROFILE',
-    'profile.title': 'About me & specialty',
-    'about.tag': 'ABOUT ME',
+    'nav.skip': 'Skip to the work',
+    'nav.work': 'Work',
+    'nav.about': 'About',
+    'nav.contact': 'Contact',
+    'nav.lang': 'Español',
+    'nav.langAria': 'Cambiar a español',
+    'hero.title': 'Paul Durán animates pixel art for games.',
+    'hero.who': 'GoblinD is Paul Durán, a freelance pixel artist in Mexico. Full-time since 2021.',
+    'avail.available': 'Open for new projects.',
+    'avail.limited': 'Limited availability: I take a few projects at a time.',
+    'avail.unavailable': 'Booked for now. Write to me for later dates.',
+    services: ['Character animation', 'Character design', 'Creatures and enemies', 'Tilesets and props', 'Subpixel detail'],
+    'hero.format': '16 to 64 px, mostly 16 px. Made in Aseprite, delivered as spritesheets and GIFs.',
+    'hero.cta': 'Start a project',
+    'work.title': 'Work',
+    'work.note': '27 animations and pieces. Open any frame to see it full size.',
+    runs: { characters: 'Characters', creatures: 'Creatures', ingame: 'In game' },
+    'run.count': (n) => `${n} pieces`,
+    'about.title': 'About Paul',
     'about.bio': (age) =>
-      `I'm Paul Durán (GoblinD), ${age}, based in Mexico. I previously worked as a teacher and have been working as a freelance pixel artist and game animator since 2021, now full-time. Animation is my core strength, and I am looking for long-term collaborations.`,
-    'about.games': 'Outside of work, I play a lot of video games, play music, and read fantasy.',
-    'about.factLoc': 'LOCATION',
-    'about.factLocVal': 'Mexico (UTC-6)',
-    'about.factLang': 'LANGUAGES',
-    'about.factLangVal': 'Spanish (native). English: fluent reading, writing, and listening; conversational speaking.',
-    'specs.title': 'SPECIALTY & FORMAT',
-    'specs.resLabel': 'RESOLUTION',
-    'specs.resVal': '16 px to 64 px (specialized in 16 px)',
-    'specs.perspLabel': 'PERSPECTIVE',
-    'specs.perspVal': 'Sidescroller (primary) · Top-down · Isometric',
-    'specs.toolLabel': 'TOOL & DELIVERABLES',
-    'specs.groupAssets': 'ASSETS & ANIMATIONS',
-    'contact.index': 'COLLABORATE',
-    'contact.title': 'Want to collaborate on your game?',
-    'contact.desc': 'If you need pixel art or 2D animation for your game, feel free to reach out via email, Discord, or X.',
-    'contact.emailLabel': 'EMAIL',
-    'contact.copy': 'Copy',
+      `I'm ${age} and live in Mexico. I used to teach, and since 2021 I have made pixel art and animation for games as a freelancer, now full-time. Animation is where I'm strongest, and I'm looking for long collaborations.`,
+    'about.games': 'Outside of work I play a lot of video games, play music and read fantasy.',
+    'about.basedLabel': 'Based in',
+    'about.basedVal': 'Mexico (UTC-6)',
+    'about.sinceLabel': 'Freelancing since',
+    'about.ageLabel': 'Age',
+    'about.recordWord': 'The craft',
+    'about.makesTitle': 'What I make',
+    assets: ['Animation (my strength)', 'Character design', 'Subpixeling', 'Enhanced detail', 'Tilesets', 'Props', 'Screens and levels'],
+    'about.formatTitle': "How it's made",
+    'about.resLabel': 'Resolution',
+    'about.resVal': '16 to 64 px, mostly 16 px',
+    'about.perspLabel': 'Perspective',
+    'about.perspVal': 'Sidescroller; top-down, isometric',
+    'about.toolLabel': 'Tool',
+    'about.deliverLabel': 'Delivered as',
+    'about.deliverVal': 'Spritesheets and GIFs',
+    'about.langLabel': 'Languages',
+    'about.langVal': 'Spanish (native), English (fluent in writing)',
+    'contact.title': "Making a game? Let's talk.",
+    'contact.desc': 'Pixel art or 2D animation for your game: write by email, Discord or X, in Spanish or English.',
+    'contact.emailLabel': 'Email',
+    'contact.copy': 'Copy address',
     'contact.copyUser': 'Copy handle',
-    'contact.copied': '✓ Copied',
-    'contact.send': 'Send email ↗',
-    'contact.open': 'Open profile ↗',
-    'contact.note': 'Text communication in Spanish and English · Looking for long-term game collaborations.',
-    'toast.emailCopied': 'Email copied: goblin.pxl@gmail.com',
-    'toast.discordCopied': 'Discord copied: goblindl.',
+    'contact.copied': 'Copied',
+    'contact.open': 'Open profile',
+    'contact.note': 'Text only, in Spanish or English. Looking for long-term game collaborations.',
+    'footer.statement': 'Sprites, tiles and animation for games, drawn in Mexico.',
+    'footer.top': 'Back to top',
+    'footer.timeLabel': 'In Mexico it is',
+    'footer.invite': 'Start a project',
+    'mail.subject': 'Pixel art project',
+    'mail.body': "Hi Paul,\n\nI'm working on a game and need:\n\n- Assets / animations:\n- Resolution and perspective:\n- Dates:\n\nThanks.",
+    'toast.emailCopied': `Email copied: ${EMAIL}`,
+    'toast.discordCopied': `Discord copied: ${DISCORD}`,
     'toast.blocked': 'Images are protected.',
-    'lightbox.prev': '← Previous',
-    'lightbox.next': 'Next →',
-    pageNames: ['Home', 'Portfolio', 'About me', 'Collaborate'],
-    assetPills: ['Animation (core strength)', 'Character design', 'Subpixeling', 'Enhanced details', 'Tilesets', 'Props', 'Sidescroller', 'Top-down', 'Isometric'],
+    'lightbox.prev': 'Previous',
+    'lightbox.next': 'Next',
+    'lightbox.close': 'Close',
+    'lightbox.count': (i, n) => `${i} of ${n}`,
+    'tile.label': (i) => `View piece ${i} full size`,
   },
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Edad automática y año
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const age = getCurrentAge();
-  const ageCardEl = document.getElementById('dynamicAgeCard');
-  if (ageCardEl) ageCardEl.textContent = String(age);
+
+  const ageEl = document.getElementById('dynamicAge');
+  if (ageEl) ageEl.textContent = String(age);
 
   const footerYear = document.getElementById('footerYear');
   if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
-  // 2. Estado de idioma (inglés por defecto; solo se guarda si el usuario cambia manualmente)
+  // Idioma: inglés por defecto; solo se guarda si el usuario cambia manualmente
   const savedLang = localStorage.getItem('goblind_lang_pref');
   let currentLang = savedLang === 'es' || savedLang === 'en' ? savedLang : 'en';
 
-  const pagesTrack = document.getElementById('pagesTrack');
-  const pagesViewport = document.getElementById('pagesViewport');
-  const pagePrev = document.getElementById('pagePrev');
-  const pageNext = document.getElementById('pageNext');
-  const prevLabel = document.getElementById('prevLabel');
-  const nextLabel = document.getElementById('nextLabel');
-  const navLinks = document.querySelectorAll('.main-nav [data-go-page]');
-  const railDots = document.querySelectorAll('.rail-dot');
-  const menuToggle = document.getElementById('menuToggle');
-  const mainNav = document.getElementById('mainNav');
-  const totalPages = PAGE_HASHES.length;
-
-  let activePage = 0;
-
-  function updateRailLabels() {
-    const names = I18N[currentLang].pageNames;
-    if (pagePrev) pagePrev.disabled = activePage === 0;
-    if (pageNext) pageNext.disabled = activePage === totalPages - 1;
-    if (prevLabel) prevLabel.textContent = activePage > 0 ? names[activePage - 1] : names[0];
-    if (nextLabel) nextLabel.textContent = activePage < totalPages - 1 ? names[activePage + 1] : names[totalPages - 1];
+  // 1. Hoja de sprites
+  const galleryEl = document.getElementById('pixelGallery');
+  if (galleryEl) {
+    let idx = 0;
+    galleryEl.innerHTML = RUNS.map((run) => {
+      const tiles = run.items.map((item) => {
+        const i = idx++;
+        return `
+          <button type="button" class="frame-tile protected-media${item.big ? ' size-big' : ''}"
+            data-index="${i}" style="--ar:${item.w} / ${item.h}; --tile-bg:${item.bg}">
+            <img src="assets/pixel/${item.file}" alt="" width="${item.w}" height="${item.h}"
+              loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async" draggable="false" />
+          </button>`;
+      });
+      // la pieza grande a la izquierda; el resto fluye en filas a su lado
+      const [lead, ...rest] = tiles;
+      return `
+        <div class="run" data-run="${run.key}">
+          <h3 class="run-title"><span class="run-name"></span><span class="run-count"></span></h3>
+          <div class="run-frames">${lead}<div class="run-rest">${rest.join('')}</div></div>
+        </div>`;
+    }).join('');
   }
 
-  function goToPage(index, updateHash = true) {
-    activePage = Math.max(0, Math.min(totalPages - 1, index));
-    if (pagesTrack) {
-      pagesTrack.style.transform = `translateX(-${activePage * 100}%)`;
-    }
-
-    navLinks.forEach((btn) => {
-      btn.classList.toggle('active', Number(btn.dataset.goPage) === activePage);
-    });
-    railDots.forEach((dot) => {
-      dot.classList.toggle('active', Number(dot.dataset.goPage) === activePage);
-    });
-
-    if (updateHash) {
-      history.replaceState(null, '', `#${PAGE_HASHES[activePage]}`);
-    }
-    updateRailLabels();
+  // 2. Tira animada (duplicada para el bucle sin costura)
+  const stripTrack = document.getElementById('stripTrack');
+  if (stripTrack) {
+    const imgs = STRIP_FILES.map((f) => `<img src="assets/pixel/${f}" alt="" loading="lazy" draggable="false" />`).join('');
+    stripTrack.innerHTML = imgs + imgs;
   }
 
-  document.querySelectorAll('[data-go-page]').forEach((el) => {
-    el.addEventListener('click', () => {
-      goToPage(Number(el.dataset.goPage));
-      mainNav?.classList.remove('open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  pagePrev?.addEventListener('click', () => goToPage(activePage - 1));
-  pageNext?.addEventListener('click', () => goToPage(activePage + 1));
-
-  // Swipe horizontal táctil sin interferir con el scroll vertical
-  if (pagesViewport) {
-    let startX = 0;
-    let startY = 0;
-    pagesViewport.addEventListener('touchstart', (e) => {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-    }, { passive: true });
-
-    pagesViewport.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - startX;
-      const dy = e.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        goToPage(dx < 0 ? activePage + 1 : activePage - 1);
-      }
-    }, { passive: true });
+  // 3. Aplicar idioma
+  function mailtoHref() {
+    const d = I18N[currentLang];
+    return `mailto:${EMAIL}?subject=${encodeURIComponent(d['mail.subject'])}&body=${encodeURIComponent(d['mail.body'])}`;
   }
 
-  // 3. Idioma (inglés por defecto + botón EN / ES)
   function applyLanguage(lang, persist = false) {
     currentLang = lang;
-    if (persist) {
-      localStorage.setItem('goblind_lang_pref', lang);
-    }
+    if (persist) localStorage.setItem('goblind_lang_pref', lang);
     document.documentElement.lang = lang;
-
     const dict = I18N[lang];
+
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.dataset.i18n;
-      if (typeof dict[key] === 'string') {
-        el.textContent = dict[key];
-      }
+      const value = dict[el.dataset.i18n];
+      if (typeof value === 'string') el.textContent = value;
     });
+
+    const langToggle = document.getElementById('langToggle');
+    if (langToggle) {
+      langToggle.lang = lang === 'en' ? 'es' : 'en';
+      langToggle.setAttribute('aria-label', dict['nav.langAria']);
+    }
 
     const bioEl = document.getElementById('aboutBioText');
     if (bioEl) bioEl.textContent = dict['about.bio'](age);
 
-    const assetPills = document.getElementById('assetPills');
-    if (assetPills) {
-      assetPills.innerHTML = dict.assetPills.map((t) => `<span>${t}</span>`).join('');
+    const fill = (id, items) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = items.map((t) => `<li>${t}</li>`).join('');
+    };
+    fill('serviceList', dict.services);
+    fill('assetList', dict.assets);
+
+    const availText = document.getElementById('availText');
+    const availMark = document.getElementById('availMark');
+    if (availText) availText.textContent = dict[`avail.${AVAILABILITY}`] || dict['avail.available'];
+    if (availMark) {
+      availMark.classList.toggle('is-available', AVAILABILITY === 'available');
+      availMark.classList.toggle('is-unavailable', AVAILABILITY === 'unavailable');
     }
 
-    const statusPill = document.getElementById('statusPill');
-    const statusLabel = document.getElementById('statusLabel');
-    if (statusPill && statusLabel) {
-      statusPill.classList.toggle('is-limited', AVAILABILITY === 'limited');
-      statusPill.classList.toggle('is-unavailable', AVAILABILITY === 'unavailable');
-      if (AVAILABILITY === 'limited') {
-        statusLabel.textContent = dict['header.statusLimited'];
-      } else if (AVAILABILITY === 'unavailable') {
-        statusLabel.textContent = dict['header.statusUnavailable'];
-      } else {
-        statusLabel.textContent = dict['header.status'];
-      }
-    }
-
-    document.querySelectorAll('[data-lang-label]').forEach((el) => {
-      el.classList.toggle('active', el.dataset.langLabel === lang);
+    document.querySelectorAll('.run').forEach((runEl) => {
+      const run = RUNS.find((r) => r.key === runEl.dataset.run);
+      runEl.querySelector('.run-name').textContent = dict.runs[run.key];
+      runEl.querySelector('.run-count').textContent = dict['run.count'](run.items.length);
     });
 
-    updateRailLabels();
+    document.querySelectorAll('.frame-tile').forEach((tile) => {
+      tile.setAttribute('aria-label', dict['tile.label'](Number(tile.dataset.index) + 1));
+    });
+
+    ['heroCta', 'footerCta'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = mailtoHref();
+    });
+
+    if (lightbox?.classList.contains('open')) updateLightboxCount();
   }
 
   document.getElementById('langToggle')?.addEventListener('click', () => {
     applyLanguage(currentLang === 'es' ? 'en' : 'es', true);
   });
 
-  // 4. Galería dinámica (sin tags ni nombres)
-  const galleryEl = document.getElementById('pixelGallery');
-  if (galleryEl) {
-    galleryEl.innerHTML = PIXEL_WORKS.map(
-      (item, idx) => `
-        <button
-          type="button"
-          class="pixel-tile protected-media ${item.size}"
-          data-index="${idx}"
-          aria-label="Pixel art ${idx + 1}"
-        >
-          <img src="assets/pixel/${item.file}" alt="GoblinD Pixel Art" loading="lazy" draggable="false" />
-          <div class="img-shield" aria-hidden="true"></div>
-          <span class="pixel-zoom-hint mono">↗</span>
-        </button>
-      `
-    ).join('');
-  }
-
-  // 5. Toast + protección de imágenes
+  // 4. Toast + protección de imágenes
   const toast = document.getElementById('toast');
   let toastTimer = null;
 
@@ -338,136 +320,124 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('.protected-media') || e.target.tagName === 'IMG') {
+    if (e.target.closest('.protected-media, .strip, .tile-mark') || e.target.tagName === 'IMG') {
       e.preventDefault();
       showToast(I18N[currentLang]['toast.blocked']);
     }
   });
 
   document.addEventListener('dragstart', (e) => {
-    if (e.target.closest('.protected-media') || e.target.tagName === 'IMG') {
-      e.preventDefault();
-    }
+    if (e.target.closest('.protected-media') || e.target.tagName === 'IMG') e.preventDefault();
   });
 
-  // 6. Menú móvil
-  menuToggle?.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  // 7. Lightbox
+  // 5. Visor: la pieza a pantalla completa, sobre su propio color
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxIndex = document.getElementById('lightboxIndex');
-  const lightboxPrev = document.getElementById('lightboxPrev');
-  const lightboxNext = document.getElementById('lightboxNext');
   let currentIdx = 0;
+  let lastFocus = null;
 
-  function openLightbox(idx) {
+  function updateLightboxCount() {
+    lightboxIndex.textContent = I18N[currentLang]['lightbox.count'](currentIdx + 1, PIXEL_WORKS.length);
+  }
+
+  function showPiece(idx) {
     currentIdx = (idx + PIXEL_WORKS.length) % PIXEL_WORKS.length;
     const item = PIXEL_WORKS[currentIdx];
     lightboxImg.src = `assets/pixel/${item.file}`;
-    lightboxIndex.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(PIXEL_WORKS.length).padStart(2, '0')}`;
+    lightboxImg.width = item.w;
+    lightboxImg.height = item.h;
+    lightbox.style.setProperty('--viewer-bg', item.bg);
+    updateLightboxCount();
+  }
+
+  function openLightbox(idx) {
+    lastFocus = document.activeElement;
+    showPiece(idx);
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lightboxNext')?.focus({ preventScroll: true });
   }
 
   function closeLightbox() {
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lastFocus?.focus({ preventScroll: true });
   }
 
   if (galleryEl && lightbox) {
     galleryEl.addEventListener('click', (e) => {
-      const tile = e.target.closest('.pixel-tile');
-      if (!tile) return;
-      openLightbox(Number(tile.dataset.index));
+      const tile = e.target.closest('.frame-tile');
+      if (tile) openLightbox(Number(tile.dataset.index));
     });
 
     lightbox.querySelectorAll('[data-close-lightbox]').forEach((el) => {
-      el.addEventListener('click', closeLightbox);
+      el.addEventListener('click', (e) => {
+        if (e.target === el || el.tagName === 'BUTTON') closeLightbox();
+      });
     });
 
-    lightboxPrev?.addEventListener('click', () => openLightbox(currentIdx - 1));
-    lightboxNext?.addEventListener('click', () => openLightbox(currentIdx + 1));
+    document.getElementById('lightboxPrev')?.addEventListener('click', () => showPiece(currentIdx - 1));
+    document.getElementById('lightboxNext')?.addEventListener('click', () => showPiece(currentIdx + 1));
 
-    // Gestos táctiles (izquierda/derecha y arriba/abajo) en el visor
-    const lightboxStage = document.getElementById('lightboxStage');
-    if (lightboxStage) {
-      let lbStartX = 0;
-      let lbStartY = 0;
-
-      lightboxStage.addEventListener('touchstart', (e) => {
-        e.stopPropagation();
-        lbStartX = e.touches[0].clientX;
-        lbStartY = e.touches[0].clientY;
+    // Gestos táctiles en el visor
+    const stage = document.getElementById('lightboxStage');
+    if (stage) {
+      let sx = 0;
+      let sy = 0;
+      stage.addEventListener('touchstart', (e) => {
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
       }, { passive: true });
 
-      lightboxStage.addEventListener('touchend', (e) => {
-        e.stopPropagation();
-        const dx = e.changedTouches[0].clientX - lbStartX;
-        const dy = e.changedTouches[0].clientY - lbStartY;
-        const absX = Math.abs(dx);
-        const absY = Math.abs(dy);
-        const threshold = 40;
-
-        if (Math.max(absX, absY) < threshold) return;
-
-        if (absX >= absY) {
-          // Izquierda -> siguiente, Derecha -> anterior
-          openLightbox(dx < 0 ? currentIdx + 1 : currentIdx - 1);
-        } else {
-          // Arriba -> siguiente, Abajo -> anterior
-          openLightbox(dy < 0 ? currentIdx + 1 : currentIdx - 1);
-        }
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        const ax = Math.abs(dx);
+        const ay = Math.abs(dy);
+        if (Math.max(ax, ay) < 40) return;
+        if (ax >= ay) showPiece(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+        else showPiece(dy < 0 ? currentIdx + 1 : currentIdx - 1);
       }, { passive: true });
 
-      // Rueda del ratón en el visor (PC)
+      // Rueda del ratón (PC)
       let wheelLock = false;
-      lightboxStage.addEventListener('wheel', (e) => {
+      stage.addEventListener('wheel', (e) => {
         e.preventDefault();
         if (wheelLock) return;
         const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
         if (Math.abs(delta) < 12) return;
         wheelLock = true;
-        openLightbox(delta > 0 ? currentIdx + 1 : currentIdx - 1);
+        showPiece(delta > 0 ? currentIdx + 1 : currentIdx - 1);
         setTimeout(() => { wheelLock = false; }, 220);
       }, { passive: false });
     }
   }
 
-  // Navegación por teclado
   document.addEventListener('keydown', (e) => {
-    if (lightbox?.classList.contains('open')) {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        openLightbox(currentIdx - 1);
-      }
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        openLightbox(currentIdx + 1);
-      }
-      return;
+    if (!lightbox?.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); showPiece(currentIdx - 1); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); showPiece(currentIdx + 1); }
+    if (e.key === 'Tab') {
+      // mantener el foco dentro del visor
+      const focusables = [...lightbox.querySelectorAll('button')];
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-
-    if (e.key === 'ArrowLeft') goToPage(activePage - 1);
-    if (e.key === 'ArrowRight') goToPage(activePage + 1);
   });
 
-  // 9. Copiar correo y Discord
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  const copyDiscordBtn = document.getElementById('copyDiscordBtn');
-
+  // 6. Copiar correo y Discord
   async function copyText(text, btn, defaultKey, toastKey) {
     try {
       await navigator.clipboard.writeText(text);
       if (btn) {
         btn.textContent = I18N[currentLang]['contact.copied'];
-        setTimeout(() => {
-          btn.textContent = I18N[currentLang][defaultKey];
-        }, 1800);
+        setTimeout(() => { btn.textContent = I18N[currentLang][defaultKey]; }, 1800);
       }
       showToast(I18N[currentLang][toastKey]);
     } catch {
@@ -475,26 +445,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  copyEmailBtn?.addEventListener('click', () =>
-    copyText('goblin.pxl@gmail.com', copyEmailBtn, 'contact.copy', 'toast.emailCopied')
-  );
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyDiscordBtn = document.getElementById('copyDiscordBtn');
+  copyEmailBtn?.addEventListener('click', () => copyText(EMAIL, copyEmailBtn, 'contact.copy', 'toast.emailCopied'));
+  copyDiscordBtn?.addEventListener('click', () => copyText(DISCORD, copyDiscordBtn, 'contact.copyUser', 'toast.discordCopied'));
 
-  copyDiscordBtn?.addEventListener('click', () =>
-    copyText('goblindl.', copyDiscordBtn, 'contact.copyUser', 'toast.discordCopied')
-  );
+  // 7. Hora local en México (UTC-6)
+  const clock = document.getElementById('localClock');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Mexico_City' });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 15000);
+  }
 
-  // 10. Spotlight sutil
-  document.querySelectorAll('[data-spotlight]').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
+  // 8. Entradas escalonadas al hacer scroll (el contenido es visible sin JS)
+  document.querySelectorAll('section, footer').forEach((section) => {
+    section.querySelectorAll('[data-reveal]').forEach((el, i) => el.style.setProperty('--i', String(i)));
+  });
+  document.querySelectorAll('.run-frames').forEach((row) => {
+    row.querySelectorAll('.frame-tile').forEach((el, i) => el.style.setProperty('--i', String(Math.min(i, 10))));
   });
 
-  // Inicializar idioma y sección por hash
+  const revealables = document.querySelectorAll('[data-reveal], .frame-tile');
+  const settle = (el) => {
+    el.classList.add('is-in');
+    if (el.classList.contains('frame-tile')) {
+      setTimeout(() => el.classList.add('is-settled'), 1600);
+    }
+  };
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealables.forEach(settle);
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        settle(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    revealables.forEach((el) => io.observe(el));
+  }
+
   applyLanguage(currentLang);
-  const initialHash = window.location.hash.replace('#', '');
-  const hashIdx = PAGE_HASHES.indexOf(initialHash);
-  goToPage(hashIdx >= 0 ? hashIdx : 0, false);
 });
