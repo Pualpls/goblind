@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoblinD | Pixel Art &amp; Animation</title>
+  <meta name="description" content="Paul Durán (GoblinD). Pixel art y animación 2D para videojuegos." />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- HEADER FIJO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" data-go-page="0" aria-label="GoblinD Inicio">
+        <img src="assets/img/avatar.png" alt="GoblinD" class="brand-avatar" draggable="false" />
+        <span class="brand-name">GoblinD<span class="accent">.</span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <button type="button" class="nav-link active" data-go-page="0">
+          <span class="mono muted">01</span> <span data-i18n="nav.home">Inicio</span>
+        </button>
+        <button type="button" class="nav-link" data-go-page="1">
+          <span class="mono muted">02</span> <span data-i18n="nav.gallery">Galería</span>
+        </button>
+        <button type="button" class="nav-link" data-go-page="2">
+          <span class="mono muted">03</span> <span data-i18n="nav.profile">Perfil</span>
+        </button>
+        <button type="button" class="nav-link nav-cta" data-go-page="3">
+          <span class="mono accent">04</span> <span data-i18n="nav.collab">Colaborar</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <button class="lang-toggle mono" id="langToggle" type="button" aria-label="Cambiar idioma">
+          <span class="lang-opt" data-lang-label="es">
+            <svg class="flag-svg" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="6" height="12" fill="#2d7a47"/>
+              <rect x="6" width="6" height="12" fill="#f2efe6"/>
+              <rect x="12" width="6" height="12" fill="#c83737"/>
+              <circle cx="9" cy="6" r="1.4" fill="#8c6239"/>
+            </svg>
+            ES
+          </span>
+          <span class="muted">/</span>
+          <span class="lang-opt" data-lang-label="en">
+            <svg class="flag-svg" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="12" fill="#f2efe6"/>
+              <rect width="18" height="1.7" y="0" fill="#c83737"/>
+              <rect width="18" height="1.7" y="3.4" fill="#c83737"/>
+              <rect width="18" height="1.7" y="6.8" fill="#c83737"/>
+              <rect width="18" height="1.8" y="10.2" fill="#c83737"/>
+              <rect width="8" height="6.8" fill="#274472"/>
+              <circle cx="2.2" cy="2" r="0.6" fill="#f2efe6"/>
+              <circle cx="5.2" cy="2" r="0.6" fill="#f2efe6"/>
+              <circle cx="3.7" cy="3.6" r="0.6" fill="#f2efe6"/>
+              <circle cx="2.2" cy="5.2" r="0.6" fill="#f2efe6"/>
+              <circle cx="5.2" cy="5.2" r="0.6" fill="#f2efe6"/>
+            </svg>
+            EN
+          </span>
+        </button>
+
+        <span class="status-pill mono">
+          <span class="status-dot"></span>
+          <span data-i18n="header.status">DISPONIBLE</span>
+        </span>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ESCENARIO HORIZONTAL -->
+  <main class="pages-viewport" id="pagesViewport">
+    <div class="pages-track" id="pagesTrack">
+
+      <!-- =====================================================
+           01 // INICIO (AJUSTADO A PANTALLA SIN SCROLL EN PC)
+           ===================================================== -->
+      <section class="page-panel page-fit" data-page="0" id="inicio" aria-label="Inicio">
+        <div class="container panel-inner fit-inner">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <p class="eyebrow mono" data-i18n="hero.eyebrow">PIXEL ART Y ANIMACIÓN 2D</p>
+              <h1 class="hero-title">
+                Paul Durán<br />
+                <span class="highlight">GoblinD</span>
+              </h1>
+              <p class="hero-desc" data-i18n="hero.desc">
+                Diseño y animación de sprites, personajes y assets en pixel art para videojuegos.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" data-go-page="1">
+                  <span data-i18n="hero.ctaGallery">Ver galería</span>
+                  <span class="mono">→</span>
+                </button>
+                <button type="button" class="btn btn-ghost" data-go-page="3">
+                  <span data-i18n="hero.ctaContact">Colaborar</span>
+                  <span class="mono">04</span>
+                </button>
+              </div>
+
+              <div class="hero-meta mono">
+                <div class="meta-item">
+                  <span class="meta-label" data-i18n="hero.metaRoleLabel">ESPECIALIDAD</span>
+                  <span class="meta-value" data-i18n="hero.metaRoleValue">Animación / Sidescroller</span>
+                </div>
+                <div class="meta-divider"></div>
+                <div class="meta-item">
+                  <span class="meta-label" data-i18n="hero.metaRangeLabel">RANGO</span>
+                  <span class="meta-value" data-i18n="hero.metaRangeValue">16px - 32px (hasta 64px)</span>
+                </div>
+                <div class="meta-divider"></div>
+                <div class="meta-item">
+                  <span class="meta-label" data-i18n="hero.metaToolLabel">HERRAMIENTA</span>
+                  <span class="meta-value">Aseprite</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-card-wrap">
+              <div class="id-card" data-spotlight>
+                <div class="id-card-top mono">
+                  <span>GOBLIND // MX</span>
+                  <span class="rec-badge"><span class="rec-dot"></span> <span data-i18n="card.active">ACTIVO</span></span>
+                </div>
+
+                <div class="avatar-frame protected-media">
+                  <span class="corner tl"></span>
+                  <span class="corner tr"></span>
+                  <span class="corner bl"></span>
+                  <span class="corner br"></span>
+                  <img
+                    src="assets/img/avatar.png"
+                    alt="GoblinD"
+                    class="hero-avatar"
+                    width="300"
+                    height="300"
+                    draggable="false"
+                  />
+                  <div class="scanlines" aria-hidden="true"></div>
+                  <div class="img-shield" aria-hidden="true"></div>
+                </div>
+
+                <div class="id-card-footer mono">
+                  <div class="spec-row">
+                    <span class="muted" data-i18n="card.sinceLabel">DESDE</span>
+                    <span>2021</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="muted" data-i18n="card.ageLabel">EDAD</span>
+                    <span id="dynamicAgeCard">32</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="muted" data-i18n="card.langLabel">IDIOMAS</span>
+                    <span class="accent">ES / EN</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           02 // GALERÍA (SIN TAGS NI FILTROS, SCROLL VERTICAL)
+           ===================================================== -->
+      <section class="page-panel" data-page="1" id="galeria" aria-label="Galería">
+        <div class="container panel-inner">
+          <div class="section-head">
+            <div>
+              <p class="section-index mono"><span class="accent">02 /</span> <span data-i18n="gallery.index">MUESTRAS</span></p>
+              <h2 class="section-title" data-i18n="gallery.title">Pixel Art y Animación</h2>
+              <p class="section-sub" data-i18n="gallery.sub">Haz clic en cualquier pieza para verla ampliada.</p>
+            </div>
+
+            <button class="stage-toggle mono" id="stageToggle" type="button" data-i18n="gallery.stageDark">
+              Fondo: Oscuro
+            </button>
+          </div>
+
+          <div class="dynamic-grid" id="pixelGallery"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           03 // PERFIL (LIMPIO Y CONCRETO)
+           ===================================================== -->
+      <section class="page-panel page-fit" data-page="2" id="perfil" aria-label="Perfil">
+        <div class="container panel-inner fit-inner">
+          <div class="profile-wrap">
+            <div class="section-head compact-head">
+              <div>
+                <p class="section-index mono"><span class="accent">03 /</span> <span data-i18n="profile.index">PERFIL</span></p>
+                <h2 class="section-title" data-i18n="profile.title">Sobre mí y especialidad</h2>
+              </div>
+            </div>
+
+            <div class="profile-grid">
+              <!-- Tarjeta 1: Sobre mí -->
+              <div class="card-box" data-spotlight>
+                <p class="specs-title mono"><span class="accent">01 //</span> <span data-i18n="about.tag">SOBRE MÍ</span></p>
+                <p class="about-body" id="aboutBioText"></p>
+                <p class="about-body muted" data-i18n="about.games">
+                  Juego videojuegos y soy aficionado a los RPG y a Warhammer.
+                </p>
+
+                <div class="quick-facts mono">
+                  <div class="fact-row">
+                    <span class="muted" data-i18n="about.factLoc">UBICACIÓN</span>
+                    <span data-i18n="about.factLocVal">México (UTC-6)</span>
+                  </div>
+                  <div class="fact-row fact-col">
+                    <span class="muted" data-i18n="about.factLang">IDIOMAS</span>
+                    <span data-i18n="about.factLangVal">Español nativo. Inglés: lectura, escritura y escucha fluidos; hablado conversacional.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tarjeta 2: Especialidad técnica -->
+              <div class="card-box" data-spotlight>
+                <p class="specs-title mono"><span class="accent">02 //</span> <span data-i18n="specs.title">ESPECIALIDAD Y FORMATO</span></p>
+
+                <div class="specs-compact">
+                  <div class="spec-line">
+                    <span class="specs-label mono muted" data-i18n="specs.resLabel">RESOLUCIÓN</span>
+                    <span class="spec-val" data-i18n="specs.resVal">16px - 32px (principal) · 48px - 64px según proyecto</span>
+                  </div>
+                  <div class="spec-line">
+                    <span class="specs-label mono muted" data-i18n="specs.perspLabel">PERSPECTIVA</span>
+                    <span class="spec-val" data-i18n="specs.perspVal">Sidescroller (principal) · Top-down · Isométrico</span>
+                  </div>
+                  <div class="spec-line">
+                    <span class="specs-label mono muted" data-i18n="specs.toolLabel">HERRAMIENTA Y ENTREGA</span>
+                    <span class="spec-val">Aseprite · Spritesheets · PNG Frames</span>
+                  </div>
+                  <div class="spec-line">
+                    <span class="specs-label mono muted" data-i18n="specs.groupAssets">ASSETS Y ANIMACIONES</span>
+                    <div class="specs-pills mono" id="assetPills"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           04 // COLABORAR Y CONTACTO (SIN SCROLL EN PC)
+           ===================================================== -->
+      <section class="page-panel page-fit" data-page="3" id="colaborar" aria-label="Colaborar">
+        <div class="container panel-inner fit-inner">
+          <div class="contact-panel" data-spotlight>
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <div class="contact-content">
+              <p class="section-index mono"><span class="accent">04 /</span> <span data-i18n="contact.index">COLABORAR</span></p>
+              <h2 class="contact-title" data-i18n="contact.title">¿Colaboramos en tu proyecto?</h2>
+              <p class="contact-desc" data-i18n="contact.desc">
+                Si necesitas pixel art o animación 2D para tu videojuego, puedes escribirme por correo, Discord o X.
+              </p>
+
+              <!-- Canales principales con íconos en la paleta del sitio -->
+              <div class="contact-channels">
+                <!-- Gmail / Correo -->
+                <div class="channel-row">
+                  <div class="channel-left">
+                    <span class="channel-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="#e9c84a" stroke-width="1.8"/>
+                        <path d="M3.5 6.2L12 12.6L20.5 6.2" stroke="#8fb339" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.5 18.5V10.5M17.5 18.5V10.5" stroke="#e9c84a" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <div class="channel-info">
+                      <span class="mono muted channel-label" data-i18n="contact.emailLabel">CORREO</span>
+                      <a href="mailto:goblin.pxl@gmail.com" class="channel-value mono">goblin.pxl@gmail.com</a>
+                    </div>
+                  </div>
+                  <div class="channel-actions mono">
+                    <button class="btn btn-primary btn-sm" id="copyEmailBtn" type="button" data-i18n="contact.copy">Copiar</button>
+                    <a href="mailto:goblin.pxl@gmail.com" class="btn btn-ghost btn-sm" data-i18n="contact.send">Escribir ↗</a>
+                  </div>
+                </div>
+
+                <!-- Discord -->
+                <div class="channel-row">
+                  <div class="channel-left">
+                    <span class="channel-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M19.2 5.4a16.5 16.5 0 0 0-4.1-1.3l-.5 1a15.3 15.3 0 0 0-5.2 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.2 9.3 1.5 13 1.9 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.6 10.6 0 0 1-1.6-.8l.4-.3a11.7 11.7 0 0 0 10.4 0l.4.3a10.6 10.6 0 0 1-1.6.8l1.1 1.7a16.7 16.7 0 0 0 5-2.5c.4-4.2-.7-7.9-2.9-11.3Z" stroke="#e9c84a" stroke-width="1.7" stroke-linejoin="round"/>
+                        <circle cx="9.1" cy="13.2" r="1.4" fill="#8fb339"/>
+                        <circle cx="14.9" cy="13.2" r="1.4" fill="#8fb339"/>
+                      </svg>
+                    </span>
+                    <div class="channel-info">
+                      <span class="mono muted channel-label">DISCORD</span>
+                      <span class="channel-value mono">goblindl.</span>
+                    </div>
+                  </div>
+                  <div class="channel-actions mono">
+                    <button class="btn btn-primary btn-sm" id="copyDiscordBtn" type="button" data-i18n="contact.copyUser">Copiar usuario</button>
+                  </div>
+                </div>
+
+                <!-- X -->
+                <div class="channel-row">
+                  <div class="channel-left">
+                    <span class="channel-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M17.8 3.5h2.9l-6.3 7.2 7.4 9.8h-5.8l-4.5-6-5.2 6H3.4l6.7-7.7L3 3.5h6l4.1 5.4 4.7-5.4Zm-1 15.3h1.6L8.2 5.1H6.5l10.3 13.7Z" fill="#e9c84a"/>
+                      </svg>
+                    </span>
+                    <div class="channel-info">
+                      <span class="mono muted channel-label">X (TWITTER)</span>
+                      <a href="https://x.com/GoblinDl" target="_blank" rel="noopener noreferrer" class="channel-value mono">@GoblinDl</a>
+                    </div>
+                  </div>
+                  <div class="channel-actions mono">
+                    <a href="https://x.com/GoblinDl" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="contact.open">Abrir perfil ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <p class="collab-note mono muted" data-i18n="contact.note">
+                Comunicación por texto en español e inglés · Disponible para colaboraciones en videojuegos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- BARRA INFERIOR DE NAVEGACIÓN LATERAL -->
+  <footer class="bottom-rail">
+    <div class="container rail-inner mono">
+      <button type="button" class="rail-btn" id="pagePrev">
+        <span>←</span> <span id="prevLabel">Anterior</span>
+      </button>
+
+      <div class="rail-center">
+        <div class="rail-dots" role="tablist" aria-label="Secciones">
+          <button type="button" class="rail-dot active" data-go-page="0" aria-label="Inicio"></button>
+          <button type="button" class="rail-dot" data-go-page="1" aria-label="Galería"></button>
+          <button type="button" class="rail-dot" data-go-page="2" aria-label="Perfil"></button>
+          <button type="button" class="rail-dot" data-go-page="3" aria-label="Colaborar"></button>
+        </div>
+        <span class="rail-copy muted">© <span id="footerYear">2026</span> GoblinD</span>
+      </div>
+
+      <button type="button" class="rail-btn" id="pageNext">
+        <span id="nextLabel">Siguiente</span> <span>→</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX DE INSPECCIÓN (SIN NOMBRES NI TAGS) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de pixel art">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header mono">
+        <span id="lightboxIndex" class="accent">01 / 16</span>
+        <button class="lightbox-close" type="button" data-close-lightbox aria-label="Cerrar">ESC ✕</button>
+      </div>
+      <div class="lightbox-stage protected-media" id="lightboxStage">
+        <img id="lightboxImg" src="" alt="GoblinD Pixel Art" class="lightbox-img" draggable="false" />
+        <span class="watermark mono" aria-hidden="true">GoblinD</span>
+        <div class="img-shield" aria-hidden="true"></div>
+      </div>
+      <div class="lightbox-footer mono">
+        <span class="muted">GoblinD</span>
+        <div class="lightbox-nav">
+          <button type="button" id="lightboxPrev" data-i18n="lightbox.prev">← Anterior</button>
+          <button type="button" id="lightboxNext" data-i18n="lightbox.next">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
