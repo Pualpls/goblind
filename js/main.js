@@ -1,7 +1,7 @@
 // GoblinD — Portafolio Pixel Art y Animación (ES / EN)
 
-// INTERRUPTOR DE DISPONIBILIDAD: cambia a false cuando tengas la agenda cerrada
-const IS_AVAILABLE = true;
+// INTERRUPTOR DE DISPONIBILIDAD: 'available' | 'limited' | 'unavailable'
+const AVAILABILITY = 'limited';
 
 const BIRTH_DATE = { year: 1994, month: 6, day: 28 };
 const PAGE_HASHES = ['inicio', 'portafolio', 'perfil', 'colaborar'];
@@ -62,6 +62,7 @@ const I18N = {
     'nav.profile': 'Sobre mí',
     'nav.collab': 'Colaborar',
     'header.status': 'DISPONIBLE',
+    'header.statusLimited': 'DISP. LIMITADA',
     'header.statusUnavailable': 'NO DISPONIBLE',
     'hero.eyebrow': 'PIXEL ART Y ANIMACIÓN 2D',
     'hero.desc': 'Diseño y animación de sprites, personajes y assets en pixel art para videojuegos.',
@@ -119,6 +120,7 @@ const I18N = {
     'nav.profile': 'About me',
     'nav.collab': 'Collaborate',
     'header.status': 'AVAILABLE',
+    'header.statusLimited': 'LIMITED AVAILABILITY',
     'header.statusUnavailable': 'UNAVAILABLE',
     'hero.eyebrow': 'PIXEL ART & 2D ANIMATION',
     'hero.desc': 'Sprite design, character animation, and pixel art assets for video games.',
@@ -282,8 +284,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusPill = document.getElementById('statusPill');
     const statusLabel = document.getElementById('statusLabel');
     if (statusPill && statusLabel) {
-      statusPill.classList.toggle('is-unavailable', !IS_AVAILABLE);
-      statusLabel.textContent = IS_AVAILABLE ? dict['header.status'] : dict['header.statusUnavailable'];
+      statusPill.classList.toggle('is-limited', AVAILABILITY === 'limited');
+      statusPill.classList.toggle('is-unavailable', AVAILABILITY === 'unavailable');
+      if (AVAILABILITY === 'limited') {
+        statusLabel.textContent = dict['header.statusLimited'];
+      } else if (AVAILABILITY === 'unavailable') {
+        statusLabel.textContent = dict['header.statusUnavailable'];
+      } else {
+        statusLabel.textContent = dict['header.status'];
+      }
     }
 
     document.querySelectorAll('[data-lang-label]').forEach((el) => {

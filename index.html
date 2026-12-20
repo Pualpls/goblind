@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -70,9 +70,9 @@
           </span>
         </button>
 
-        <span class="status-pill mono" id="statusPill">
+        <span class="status-pill mono is-limited" id="statusPill">
           <span class="status-dot" id="statusDot"></span>
-          <span id="statusLabel" data-i18n="header.status">AVAILABLE</span>
+          <span id="statusLabel" data-i18n="header.statusLimited">LIMITED AVAILABILITY</span>
         </span>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
@@ -416,6 +416,6 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
