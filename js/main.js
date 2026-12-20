@@ -168,10 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const footerYear = document.getElementById('footerYear');
   if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
-  // 2. Estado de idioma y página
-  const savedLang = localStorage.getItem('goblind_lang');
-  const browserLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
-  let currentLang = savedLang === 'es' || savedLang === 'en' ? savedLang : browserLang;
+  // 2. Estado de idioma (inglés por defecto; solo se guarda si el usuario cambia manualmente)
+  const savedLang = localStorage.getItem('goblind_lang_pref');
+  let currentLang = savedLang === 'es' || savedLang === 'en' ? savedLang : 'en';
 
   const pagesTrack = document.getElementById('pagesTrack');
   const pagesViewport = document.getElementById('pagesViewport');
@@ -243,10 +242,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // 3. Idioma automático + botón 🇲🇽 ES / 🇺🇸 EN
-  function applyLanguage(lang) {
+  // 3. Idioma (inglés por defecto + botón EN / ES)
+  function applyLanguage(lang, persist = false) {
     currentLang = lang;
-    localStorage.setItem('goblind_lang', lang);
+    if (persist) {
+      localStorage.setItem('goblind_lang_pref', lang);
+    }
     document.documentElement.lang = lang;
 
     const dict = I18N[lang];
@@ -286,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('langToggle')?.addEventListener('click', () => {
-    applyLanguage(currentLang === 'es' ? 'en' : 'es');
+    applyLanguage(currentLang === 'es' ? 'en' : 'es', true);
   });
 
   // 4. Galería dinámica (sin tags ni nombres)
