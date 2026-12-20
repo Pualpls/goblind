@@ -1,5 +1,8 @@
 // GoblinD — Portafolio Pixel Art y Animación (ES / EN)
 
+// INTERRUPTOR DE DISPONIBILIDAD: cambia a false cuando tengas la agenda cerrada
+const IS_AVAILABLE = true;
+
 const BIRTH_DATE = { year: 1994, month: 6, day: 28 };
 const PAGE_HASHES = ['inicio', 'galeria', 'perfil', 'colaborar'];
 
@@ -40,6 +43,7 @@ const I18N = {
     'nav.profile': 'Perfil',
     'nav.collab': 'Colaborar',
     'header.status': 'DISPONIBLE',
+    'header.statusUnavailable': 'NO DISPONIBLE',
     'hero.eyebrow': 'PIXEL ART Y ANIMACIÓN 2D',
     'hero.desc': 'Diseño y animación de sprites, personajes y assets en pixel art para videojuegos.',
     'hero.ctaGallery': 'Ver galería',
@@ -99,6 +103,7 @@ const I18N = {
     'nav.profile': 'Profile',
     'nav.collab': 'Collaborate',
     'header.status': 'AVAILABLE',
+    'header.statusUnavailable': 'UNAVAILABLE',
     'hero.eyebrow': 'PIXEL ART & 2D ANIMATION',
     'hero.desc': 'Sprite design, character animation, and pixel art assets for video games.',
     'hero.ctaGallery': 'View gallery',
@@ -264,6 +269,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stageToggle) {
       const isLight = document.body.classList.contains('stage-light');
       stageToggle.textContent = isLight ? dict['gallery.stageLight'] : dict['gallery.stageDark'];
+    }
+
+    const statusPill = document.getElementById('statusPill');
+    const statusLabel = document.getElementById('statusLabel');
+    if (statusPill && statusLabel) {
+      statusPill.classList.toggle('is-unavailable', !IS_AVAILABLE);
+      statusLabel.textContent = IS_AVAILABLE ? dict['header.status'] : dict['header.statusUnavailable'];
     }
 
     document.querySelectorAll('[data-lang-label]').forEach((el) => {

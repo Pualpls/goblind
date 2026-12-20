@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <button type="button" class="brand" data-go-page="0" aria-label="GoblinD Inicio">
-        <img src="assets/img/avatar.png" alt="GoblinD" class="brand-avatar" draggable="false" />
+        <img src="assets/img/nav-avatar.png" alt="GoblinD" class="brand-avatar" draggable="false" />
         <span class="brand-name">GoblinD</span>
       </button>
 
@@ -70,9 +70,9 @@
           </span>
         </button>
 
-        <span class="status-pill mono">
-          <span class="status-dot"></span>
-          <span data-i18n="header.status">DISPONIBLE</span>
+        <span class="status-pill mono" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusLabel" data-i18n="header.status">DISPONIBLE</span>
         </span>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
@@ -312,11 +312,12 @@
                     </span>
                     <div class="channel-info">
                       <span class="mono muted channel-label">DISCORD</span>
-                      <span class="channel-value mono">goblindl.</span>
+                      <a href="https://discord.com/users/1510399989124300962" target="_blank" rel="noopener noreferrer" class="channel-value mono">goblindl.</a>
                     </div>
                   </div>
                   <div class="channel-actions mono">
                     <button class="btn btn-primary btn-sm" id="copyDiscordBtn" type="button" data-i18n="contact.copyUser">Copiar usuario</button>
+                    <a href="https://discord.com/users/1510399989124300962" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="contact.open">Abrir perfil ↗</a>
                   </div>
                 </div>
 
